@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classroom Seating System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <main>
+            <aside class="controls">
+                <div class="panel">
+                    <h2>Student Roster</h2>
+                    <p class="hint">Enter names, one per line</p>
+                    <textarea id="roster-input" placeholder="Alice&#10;Bob&#10;Charlie..."></textarea>
+                    <div id="unassigned-list" class="student-list">
+                        <!-- Unassigned students will appear here -->
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-import" class="primary">Import Roster</button>
+                        <button id="btn-randomize" class="secondary">Randomize</button>
+                        <button id="btn-pick" class="accent">Pick Student</button>
+                        <button id="btn-save" class="primary">Save Roster</button>
+                        <button id="btn-print" class="secondary">Print / Save PDF</button>
+                    </div>
+                </div>
+
+                <div class="panel stats">
+                    <div class="stat-item">
+                        <span class="label">Total Seats</span>
+                        <span class="value">42</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="label">Occupied</span>
+                        <span class="value" id="occupied-count">0</span>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="classroom">
+                <header>
+                    <h1>Classroom Seating</h1>
+                    <p>Manage your classroom layout efficiently</p>
+                    <nav>
+                        <a href="cleaning.html" class="nav-link">Go to Cleaning Schedule →</a>
+                    </nav>
+                </header>
+                <div class="screen-area">
+                    <div class="screen">Front of Class / Whiteboard</div>
+                </div>
+                <div id="seating-grid" class="grid">
+                    <!-- Seats will be generated here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="pick-overlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Selected Student</h2>
+            <div id="picked-student-name" class="picked-name"></div>
+            <button id="btn-close-overlay">Close</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

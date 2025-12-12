@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cleaning Duty Scheduler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Cleaning Duty Scheduler</h1>
+            <p>Assign students to cleaning tasks</p>
+            <nav>
+                <a href="index.html" class="nav-link">← Back to Seating Chart</a>
+            </nav>
+        </header>
+
+        <main>
+            <aside class="controls">
+                <div class="panel">
+                    <h2>Unassigned Students</h2>
+                    <p class="hint">Drag students to tasks</p>
+                    <div id="unassigned-list" class="student-list">
+                        <!-- Unassigned students will appear here -->
+                    </div>
+                    <div class="button-group">
+                        <button id="btn-save" class="primary">Save Schedule</button>
+                        <button id="btn-print" class="secondary">Print Schedule</button>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Create Task</h2>
+                    <input type="text" id="new-task-name" placeholder="Task Name (e.g. Sweeping)" class="input-field">
+                    <button id="btn-add-task" class="accent" style="width: 100%; margin-top: 0.5rem;">Add Task</button>
+                </div>
+            </aside>
+
+            <section class="classroom">
+                <div id="tasks-container" class="tasks-grid">
+                    <!-- Tasks will be generated here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="cleaning.js"></script>
+</body>
+
+</html>
