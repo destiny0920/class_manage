@@ -24,7 +24,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const seatNum = document.createElement('span');
             seatNum.classList.add('seat-number');
-            seatNum.textContent = i + 1;
+            const row = Math.floor(i / 6) + 1;
+            const col = (i % 6) + 1;
+            seatNum.textContent = `${col}-${row}`;
             seat.appendChild(seatNum);
 
             // Drag Events
@@ -35,7 +37,20 @@ document.addEventListener('DOMContentLoaded', () => {
             seat.addEventListener('dragend', handleSeatDragEnd);
 
             seatingGrid.appendChild(seat);
+
+            // Click to disable/enable
+            seat.addEventListener('click', () => toggleSeat(i));
         }
+    }
+
+    function toggleSeat(index) {
+        if (seatAssignments[index] === null) {
+            seatAssignments[index] = '__DISABLED__';
+        } else if (seatAssignments[index] === '__DISABLED__') {
+            seatAssignments[index] = null;
+        }
+        // If occupied by student, do nothing
+        renderSeats();
     }
 
     function renderSeats() {
@@ -49,7 +64,14 @@ document.addEventListener('DOMContentLoaded', () => {
             seat.appendChild(seatNum);
 
             const student = seatAssignments[index];
-            if (student) {
+
+            // Reset classes
+            seat.classList.remove('occupied', 'disabled');
+
+            if (student === '__DISABLED__') {
+                seat.classList.add('disabled');
+                seat.draggable = false;
+            } else if (student) {
                 seat.classList.add('occupied');
                 seat.draggable = true;
 
@@ -60,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 occupiedCount++;
             } else {
-                seat.classList.remove('occupied');
                 seat.draggable = false;
             }
         });
@@ -116,40 +137,27 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function randomizeSeats() {
-        // Collect all students (assigned + unassigned)
-        const allStudents = [...students];
-        seatAssignments.forEach(s => {
-            if (s) allStudents.push(s);
-        });
-
-        // Shuffle
-        for (let i = allStudents.length - 1; i > 0; i--) {
+        // Shuffle currently unassigned students
+        for (let i = students.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            [allStudents[i], allStudents[j]] = [allStudents[j], allStudents[i]];
+            [students[i], students[j]] = [students[j], students[i]];
         }
 
-        // Assign to seats
-        seatAssignments.fill(null);
-        allStudents.forEach((student, index) => {
-            if (index < 42) {
-                seatAssignments[index] = student;
-            }
-        });
-
-        // Clear unassigned list
-        const listContainer = document.getElementById('unassigned-list');
-        listContainer.innerHTML = '';
-        students = []; // All assigned
-        if (allStudents.length > 42) {
-            // Put extras back in list
-            for (let i = 42; i < allStudents.length; i++) {
-                const s = allStudents[i];
-                listContainer.appendChild(createStudentElement(s));
-                students.push(s);
+        // Fill empty seats
+        for (let i = 0; i < 42; i++) {
+            if (seatAssignments[i] === null && students.length > 0) {
+                seatAssignments[i] = students.pop();
             }
         }
 
         renderSeats();
+
+        // Update unassigned list UI (remaining students)
+        const listContainer = document.getElementById('unassigned-list');
+        listContainer.innerHTML = '';
+        students.forEach(s => {
+            listContainer.appendChild(createStudentElement(s));
+        });
     }
 
     // Drag and Drop Handlers
